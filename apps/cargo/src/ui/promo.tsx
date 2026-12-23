@@ -4,6 +4,8 @@ import { Icon } from "./components.tsx";
 
 /** Apoyo voluntario a Kromo (enlace normal: el widget de Ko-fi carga scripts de terceros y la CSP lo bloquea). */
 export const KOFI_URL = "https://ko-fi.com/aurora33";
+/** Código fuente. La AGPL pide ofrecerlo a quien usa la app por red: si publicas una versión modificada, apunta a tu repositorio. */
+export const CODIGO_URL = "https://github.com/aurora33labs/kromo-cargo";
 /** Contacto para pedir la versión en la nube. Cambiar por la página del servicio cuando esté publicada. */
 export const NUBE_URL = "mailto:hola@aurora33.app?subject=Kromo%20Cargo%20en%20la%20nube";
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { haceCuanto, sesionInfo, useData, type Despliegue } from "../api.ts";
 import { CopyButton, EmptyState, Field, Icon, Modal, Segmented, TabPanel, Tabs, iniciales, useAction } from "../components.tsx";
-import { KOFI_URL, NUBE_URL, TarjetaNube, mostrarApoyo } from "../promo.tsx";
+import { CODIGO_URL, KOFI_URL, NUBE_URL, TarjetaNube, mostrarApoyo } from "../promo.tsx";
 import { useVersion } from "../version.ts";
 
 const PREGUNTAS = [
@@ -606,7 +606,10 @@ function AcercaDe({ cfg }: { cfg: any }) {
           {cfg.base_de_datos ? ` · ${String(cfg.base_de_datos).split(" (")[0]}` : ""}.
         </p>
         <p className="small muted">
-          Gratis, por Aurora33. Licencia PolyForm Shield 1.0.0: úsalo y modifícalo libremente en tu negocio; no se permite venderlo como producto que compita.
+          Gratis y de código abierto, por Aurora33. Licencia GNU AGPL-3.0: úsalo, modifícalo y compártelo; si ofreces una versión modificada, comparte también su código.{" "}
+          <a href={CODIGO_URL} target="_blank" rel="noopener noreferrer">
+            Ver el código fuente<span className="sr-only"> (se abre en otra pestaña)</span>
+          </a>
         </p>
         {mostrarApoyo(despliegue) && (
           <div className="row">
