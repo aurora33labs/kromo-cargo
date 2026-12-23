@@ -1,4 +1,6 @@
-# Receta de instalación: Kromo Cargo
+# Receta de instalación: Kromo Cargo (ejecutable)
+
+> **Ruta recomendada: Docker desde GitHub.** Sigue [INSTALL.md](https://github.com/aurora33labs/kromo-cargo/blob/main/INSTALL.md). Esta receta instala el ejecutable y solo funciona si hay una versión publicada en [Releases](https://github.com/aurora33labs/kromo-cargo/releases). Si no la hay, usa Docker.
 
 > **Para el agente de IA (Claude Code, Codex, Gemini CLI, Claude Desktop con terminal):** sigue estos pasos en orden. Antes de ejecutar cualquier comando, **explica en una frase qué hará y pide confirmación**. No uses `sudo`. Si algo falla, muestra el error y consulta la sección "Problemas comunes".
 
@@ -39,7 +41,7 @@ Detecta el sistema operativo y la arquitectura (`uname -s` y `uname -m`, o `$env
 **macOS / Linux.** Descarga el script a un archivo temporal, **muéstrale a la persona las primeras líneas** (o el script completo si lo pide) y ejecútalo:
 
 ```sh
-curl -fsSL https://kromo.aurora33.app/install/cargo.sh -o /tmp/kromo-cargo-install.sh
+curl -fsSL https://raw.githubusercontent.com/aurora33labs/kromo-cargo/main/site/install/cargo.sh -o /tmp/kromo-cargo-install.sh
 sed -n '1,12p' /tmp/kromo-cargo-install.sh
 sh /tmp/kromo-cargo-install.sh
 ```
@@ -47,7 +49,7 @@ sh /tmp/kromo-cargo-install.sh
 **Windows (PowerShell):**
 
 ```powershell
-Invoke-WebRequest https://kromo.aurora33.app/install/cargo.ps1 -OutFile $env:TEMP\kromo-cargo-install.ps1
+Invoke-WebRequest https://raw.githubusercontent.com/aurora33labs/kromo-cargo/main/site/install/cargo.ps1 -OutFile $env:TEMP\kromo-cargo-install.ps1
 Get-Content $env:TEMP\kromo-cargo-install.ps1 -TotalCount 12
 powershell -ExecutionPolicy Bypass -File $env:TEMP\kromo-cargo-install.ps1
 ```

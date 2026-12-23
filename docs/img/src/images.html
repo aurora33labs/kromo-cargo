@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Source of the README images. Render every scene with ./render.sh; preview one with images.html?scene=cover&lang=es -->
+<html lang="en"><head><meta charset="utf-8"><title>README images</title>
+<style>
+@font-face{font-family:"Inter";src:url("../../../site/fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url("../../../site/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+
+:root{--bg:#020617;--fg:#f8fafc;--dim:#a3b1c6;--acc:#aff33e;--on:#000;--card:#0f172a;--line:#26334a;--soft:#14290f;--glow:#aff33e22;--sans:"Inter",sans-serif;--head:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;--h1:84px}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:100vh;background:var(--bg);color:var(--fg);font-family:var(--sans);position:relative;overflow:hidden;font-size:22px;line-height:1.4}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 78% -8%,var(--glow),transparent 70%),radial-gradient(700px 360px at 0% 110%,var(--glow),transparent 70%)}
+main{position:absolute;inset:0;padding:56px 88px;display:flex}
+.mono{font-family:var(--mono)}.dim{color:var(--dim)}.acc{color:var(--acc)}
+.k{font:20px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.k b{color:var(--acc);font-weight:400}
+.cover{align-items:center;gap:72px;width:100%}.cover>div:first-child{flex:1}
+.brand{display:flex;align-items:center;gap:30px;margin:30px 0 26px}.brand svg,.brand img{width:104px;height:104px;flex:none}
+h1{font:700 var(--h1,104px)/1 var(--head);letter-spacing:-.035em;white-space:nowrap}
+.tag{font:600 40px/1.25 var(--head);letter-spacing:-.01em}.tag span{display:block;color:var(--acc);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.chip{font:18px var(--mono);border:1px solid var(--line);border-radius:99px;padding:8px 18px;color:var(--dim)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.panel{width:640px;padding:28px;box-shadow:0 30px 80px #0007}
+.bar{display:flex;justify-content:space-between;align-items:center;font:18px var(--mono);color:var(--dim);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:18px;padding:14px 16px;border-radius:12px}.row.on{background:var(--soft)}
+.row .v{font:20px var(--mono);color:var(--acc);width:74px;flex:none}.row small{display:block;font-size:18px;color:var(--dim)}
+.pill{margin-left:auto;font:17px var(--mono);padding:5px 14px;border-radius:99px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.stage{flex-direction:column;width:100%;display:flex}
+h2{font:700 46px/1.15 var(--head);letter-spacing:-.02em;margin-bottom:36px}
+.flow{display:flex;align-items:stretch;flex:1}.col{flex:1;display:flex;flex-direction:column}.col .k{margin-bottom:16px;font-size:18px}
+.card{padding:26px;flex:1}.card.hot{border-color:var(--acc);background:var(--soft)}
+.card h3{font:600 29px/1.2 var(--head);margin-bottom:12px}.card p{color:var(--dim);font-size:21px}
+.card li{list-style:none;padding:9px 0;border-top:1px solid var(--line);font-size:21px}.card ul{padding:0;margin-top:14px}
+.arr{width:84px;flex:none;display:grid;place-items:center;padding-top:40px}.arr svg{width:46px}
+.foot{margin-top:28px;font-size:22px;color:var(--dim);display:flex;gap:14px;align-items:center}.foot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.grid{display:grid;gap:20px;flex:1}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.big{font:600 40px var(--mono);color:var(--acc);margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:18px;flex:1}.stack .card{display:flex;flex-direction:column;justify-content:center}
+.msg{padding:16px 20px;border-radius:16px;margin-top:14px}.me{background:var(--acc);color:var(--on);margin-left:90px;border-bottom-right-radius:4px}.ai{border:1px solid var(--line);margin-right:30px;border-bottom-left-radius:4px}
+.line{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:20px}
+.meter{height:12px;border-radius:9px;background:var(--line);width:220px;margin-left:auto}.meter i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+</style></head><body><main id="m"></main><script>
+const q=new URLSearchParams(location.search),es=q.get("lang")==="es",L=(en,s)=>es?s:en;
+const arr='<div class="arr"><svg viewBox="0 0 46 24" fill="none" stroke="var(--acc)" stroke-width="3"><path d="M0 12h42M32 2l11 10-11 10"/></svg></div>';
+const chips=a=>'<div class="chips">'+a.map(c=>`<span class="chip">${c}</span>`).join("")+'</div>';
+const cover=(o)=>`<div class="cover" style="display:flex"><div><div class="k">${o.kicker}</div><div class="brand">${o.logo}<h1>${o.name}</h1></div><div class="tag">${o.tag}<span>${o.tag2}</span></div>${chips(o.chips)}</div><div class="panel">${o.panel}</div></div>`;
+const card=(h,p,li,hot)=>`<div class="card${hot?" hot":""}"><h3>${h}</h3>${p?`<p>${p}</p>`:""}${li?`<ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
+const col=(k,...c)=>`<div class="col"><div class="k">${k}</div>${c.length>1?`<div class="stack">${c.join("")}</div>`:c[0]}</div>`;
+const flow=(t,cols,foot)=>`<div class="stage"><h2>${t}</h2><div class="flow">${cols.join(arr)}</div><div class="foot">${foot}</div></div>`;
+const grid=(t,n,cards,foot)=>`<div class="stage"><h2>${t}</h2><div class="grid g${n}">${cards.join("")}</div>${foot?`<div class="foot">${foot}</div>`:""}</div>`;
+const scenes={
+cover:()=>cover({kicker:L("<b>Kromo</b> · by Aurora33 · free to use","<b>Kromo</b> · de Aurora33 · gratis"),logo:`<svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="kc-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#DCE1EA"/><stop offset="1" stop-color="#AEB6C4"/></linearGradient><linearGradient id="kc-left" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#C9CFDA"/><stop offset="0.45" stop-color="#8B94A4"/><stop offset="0.5" stop-color="#E9EDF3"/><stop offset="0.62" stop-color="#7C8596"/><stop offset="1" stop-color="#555D6C"/></linearGradient><linearGradient id="kc-right" x1="1" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6A7383"/><stop offset="1" stop-color="#262C36"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#14290f"/><path d="M32 10 52 21.5 32 33 12 21.5Z" fill="url(#kc-top)"/><path d="M12 21.5 32 33V55L12 43.5Z" fill="url(#kc-left)"/><path d="M52 21.5 32 33V55L52 43.5Z" fill="url(#kc-right)"/><path d="M20.4 16.67 23.6 14.83 43.6 26.33V32.33L40.4 34.17V28.17Z" fill="#AFF33E"/><path d="M32 33V55M12 21.5 32 33 52 21.5" fill="none" stroke="#AFF33E" stroke-width="1.6" stroke-linejoin="round"/></svg>`,name:"Kromo Cargo",
+ tag:L("Your shop, run by your AI.","Tu tienda, operada por tu IA."),tag2:L("Inventory and quick sales.","Inventario y venta rápida."),
+ chips:[L("On your computer","En tu computadora"),"Docker · Railway","Claude · Codex · Gemini"],
+ panel:`<div class="bar"><span>✦ Claude · kromo-cargo</span><span class="acc">MCP</span></div><div class="msg me">${L("What will run out this week?","¿Qué se me va a acabar esta semana?")}</div><div class="msg ai">${L("Three products. Here is the order:","Tres productos. Este es el pedido:")}<div style="margin-top:12px">`+[["Queso panela 400 g",9],["Yogur fresa 1 kg",9],["Arroz 1 kg",12]].map(r=>`<div class="line"><span>${r[0]}</span><b class="acc">${r[1]}</b></div>`).join("")+`</div></div>`}),
+"how-it-works":()=>flow(L("One inventory, two ways to use it","Un inventario, dos formas de usarlo"),[
+ col(L("1 · Ask or sell","1 · Pide o vende"),card(L("The counter app","La app de mostrador"),L("Scan, charge and give change.","Escanea, cobra y da el cambio.")),card(L("Your AI","Tu IA"),L("“24 sodas arrived”, “raise snacks 10%”.","«Llegaron 24 refrescos», «sube 10% las botanas»."))),
+ col(L("2 · Same data","2 · Los mismos datos"),card("Kromo Cargo",L("Runs on your computer or your server.","Corre en tu computadora o tu servidor."),[L("Stock is the sum of movements","El stock es la suma de movimientos"),L("Large changes ask first","Los cambios grandes piden permiso"),"SQLite / Postgres"],1)),
+ col(L("3 · Stay in control","3 · Tú mandas"),card(L("Live view","Vista en vivo"),L("What the AI does shows up in the app right away.","Lo que hace la IA aparece en la app al instante.")),card(L("History and undo","Historial y deshacer"),L("See who did what and take it back.","Mira quién hizo qué y reviértelo.")))],
+ L("The AI uses the real inventory tools.","La IA usa las herramientas reales del inventario.")),
+features:()=>grid(L("What a small shop needs","Lo que una tienda necesita"),3,[
+ card(L("Quick sale","Venta rápida"),L("Barcode reader, cash with change, card and transfer.","Lector de código de barras, efectivo con cambio, tarjeta y transferencia."),null,1),
+ card(L("Stock","Inventario"),L("Arrivals, losses and counts, each with its reason.","Entradas, mermas y conteos, cada uno con su motivo.")),
+ card(L("QR labels","Etiquetas QR"),L("A PDF ready to print with code, name and price.","Un PDF listo para imprimir con código, nombre y precio.")),
+ card(L("Reports","Reportes"),L("Sales, estimated profit, best sellers and what is running low.","Ventas, utilidad estimada, lo más vendido y lo que se acaba.")),
+ card(L("Import from Excel","Importa tu Excel"),L("Bring your catalog from Excel or CSV, with a preview first.","Trae tu catálogo de Excel o CSV, con vista previa.")),
+ card(L("Multiple users","Varios usuarios"),L("One owner and cashiers who switch with a PIN.","Un dueño y cajeros que cambian con un PIN."))])
+};
+document.documentElement.lang=es?"es":"en";
+const pick=Object.entries(scenes).find(([name])=>name===q.get("scene"))||Object.entries(scenes)[0];
+m.innerHTML=pick[1]();
+</script></body></html>

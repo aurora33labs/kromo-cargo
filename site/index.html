@@ -120,12 +120,12 @@
       <p class="lead">Inventario, venta rápida, etiquetas QR y reportes para tu tienda física. Tus datos se quedan en tu compu, y Claude, Codex o Gemini lo manejan por ti.</p>
       <div class="prompt">
         <span class="prompt-label" id="prompt-label">Copia esto y pégalo en Claude Code, Codex o tu agente con terminal</span>
-        <pre id="prompt" tabindex="0" aria-labelledby="prompt-label">Instala Kromo Cargo de Aurora33 siguiendo las instrucciones de https://kromo.aurora33.app/install/cargo.md. Antes de ejecutar cualquier comando, explícame qué hará y pídeme confirmación.</pre>
+        <pre id="prompt" tabindex="0" aria-labelledby="prompt-label">Instala Kromo Cargo en mi computadora desde GitHub siguiendo paso a paso https://github.com/aurora33labs/kromo-cargo/blob/main/INSTALL.md. Antes de ejecutar cada comando, explícame qué hará y pídeme confirmación. Al terminar, abre la app y ayúdame a conectarla con mi IA. Háblame en español.</pre>
         <div class="row">
           <button class="btn primary" id="copiar">Copiar prompt</button>
-          <a class="btn" href="install/cargo.md">Ver qué hace el instalador</a>
+          <a class="btn" href="https://github.com/aurora33labs/kromo-cargo/blob/main/INSTALL.md">Ver los pasos de instalación</a>
         </div>
-        <span class="hint">Tu IA descarga el programa, verifica que sea auténtico, lo conecta y te deja lista la app. Sin descargar repos ni configurar nada.</span>
+        <span class="hint">Tu IA descarga Kromo Cargo de GitHub, lo inicia con Docker y lo conecta. Necesitas tener Docker instalado.</span>
       </div>
     </div>
 
@@ -133,8 +133,8 @@
       <h2>Así funciona</h2>
       <p class="sub">Una app para el mostrador y un servidor MCP para tu IA, sobre los mismos datos. Lo que hace uno, el otro lo ve en vivo.</p>
       <div class="grid">
-        <div class="card"><div class="step">01</div><h3>Pegas el prompt</h3><p>Tu agente instala un solo programa y lo registra en Claude Code, Codex, Gemini CLI y Claude Desktop.</p></div>
-        <div class="card"><div class="step">02</div><h3>Abres la app</h3><p><code>kromo-cargo serve</code> abre la pantalla de mostrador: escaneas, cobras y das el cambio.</p></div>
+        <div class="card"><div class="step">01</div><h3>Pegas el prompt</h3><p>Tu agente descarga Kromo Cargo de GitHub, lo inicia con Docker y te ayuda a conectarlo con tu IA.</p></div>
+        <div class="card"><div class="step">02</div><h3>Abres la app</h3><p>Entras a <code>localhost:8090</code> y creas tu cuenta. En la pantalla de mostrador escaneas, cobras y das el cambio.</p></div>
         <div class="card"><div class="step">03</div><h3>Le hablas a tu IA</h3><p>"¿Qué se me acaba?", "Llegaron 24 refrescos", "Sube 8% las bebidas". Todo queda en el historial y se puede deshacer.</p></div>
       </div>
     </section>
@@ -183,8 +183,8 @@
 
     <section>
       <h2>Preguntas frecuentes</h2>
-      <details><summary>¿Es seguro pegar un prompt que instala algo?</summary><p>El instalador es código abierto. Tu IA te explica cada paso antes de ejecutarlo, descarga un ejecutable publicado en GitHub y verifica su huella SHA-256: si no coincide, no instala nada. No usa sudo ni permisos de administrador.</p></details>
-      <details><summary>¿Dónde quedan mis datos?</summary><p>En un archivo en tu computadora. La app solo escucha en <code>localhost</code> y bloquea peticiones de otros sitios web. Tu IA ve los datos solo cuando tú le preguntas algo.</p></details>
+      <details><summary>¿Es seguro pegar un prompt que instala algo?</summary><p>El código y los pasos están a la vista en GitHub. Tu IA te explica cada comando y te pide permiso antes de ejecutarlo. La app corre dentro de Docker, separada del resto de tu computadora.</p></details>
+      <details><summary>¿Dónde quedan mis datos?</summary><p>En tu computadora, en un volumen de Docker. La app solo escucha en <code>localhost</code> y bloquea peticiones de otros sitios web. Tu IA ve los datos solo cuando tú le preguntas algo.</p></details>
       <details><summary>¿Qué IA necesito?</summary><p>Un agente que pueda usar MCP locales: Claude Code, Codex CLI, Gemini CLI o Claude Desktop. En la web y en el celular no se pueden conectar MCP locales; para eso existe la versión en la nube del servicio para negocios.</p></details>
       <details><summary>¿Funciona sin internet?</summary><p>La app y la venta, sí. Tu IA necesita internet para pensar, pero el inventario siempre está en tu equipo.</p></details>
       <details><summary>¿Y si la IA se equivoca?</summary><p>Todo queda en el historial con el nombre de quien lo hizo (persona o IA) y se puede deshacer. Los cambios grandes siempre piden confirmación con vista previa.</p></details>
