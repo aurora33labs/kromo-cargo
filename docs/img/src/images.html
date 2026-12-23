@@ -65,5 +65,6 @@ features:()=>grid(L("What a small shop needs","Lo que una tienda necesita"),3,[
  card(L("Multiple users","Varios usuarios"),L("One owner and cashiers who switch with a PIN.","Un dueño y cajeros que cambian con un PIN."))])
 };
 document.documentElement.lang=es?"es":"en";
-m.innerHTML=scenes[q.get("scene")||"cover"]();
+const pick=Object.entries(scenes).find(([name])=>name===q.get("scene"))||Object.entries(scenes)[0];
+m.innerHTML=pick[1]();
 </script></body></html>
