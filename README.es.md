@@ -73,8 +73,4 @@ Kromo Cargo es gratis. Si te sirve, [invítanos un café en Ko-fi](https://ko-fi
 
 ## Licencia
 
-[PolyForm Shield 1.0.0](LICENSE): puedes usar, copiar, modificar y distribuir Kromo Cargo para cualquier fin, **excepto para ofrecer un producto o servicio que compita** con Kromo Cargo o con los servicios que Aurora33 presta usándolo (por ejemplo, instalarlo y mantenerlo a terceros como servicio).
-
-**Permiso adicional:** un negocio que usa Kromo Cargo puede contratar a cualquier persona o empresa para instalar, modificar, alojar o mantener **su propia instalación**, para su uso interno. Eso no cuenta como competir.
-
-No es una licencia open source aprobada por la OSI: el código está a la vista y es gratis de usar, con esa única restricción.
+[GNU AGPL-3.0](LICENSE) © [Aurora33](https://aurora33.org). Puedes usar, estudiar, modificar y compartir Kromo Cargo gratis, también con fines comerciales. Si distribuyes una versión modificada **o la ofreces a otros a través de una red**, debes compartir su código fuente completo bajo la misma licencia.

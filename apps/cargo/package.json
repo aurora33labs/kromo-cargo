@@ -22,5 +22,5 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0"
   },
-  "license": "PolyForm-Shield-1.0.0"
+  "license": "AGPL-3.0-only"
 }

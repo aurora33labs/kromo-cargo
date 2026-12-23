@@ -32,8 +32,9 @@ Uso: kromo-cargo <comando> [opciones]
   salud                             Revisa que la app en marcha responda (healthcheck de Docker)
   version                           Muestra la versión
 
-Licencia: PolyForm Shield 1.0.0 con un permiso adicional (https://polyformproject.org/licenses/shield/1.0.0)
-Required Notice: Copyright (c) 2026 Aurora33 Labs (https://aurora33.app)
+Licencia: GNU AGPL-3.0 (https://www.gnu.org/licenses/agpl-3.0.html), sin garantía
+Código fuente: https://github.com/aurora33labs/kromo-cargo
+Copyright (c) 2026 Aurora33 Labs (https://aurora33.app)
 `;
 
 const args = process.argv.slice(2);
